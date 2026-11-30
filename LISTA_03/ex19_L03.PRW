@@ -13,7 +13,7 @@ User Function ex19_L03()
     cFrase := AllTrim(FWInputBox("Digite uma frase", ""))
 
     If Empty(cFrase)
-        MsgAlert("Digite uma frase.", "Atencao")
+        FWAlertWarning("Digite uma frase.", "Atencao")
         Return Nil
     EndIf
 
@@ -39,5 +39,5 @@ User Function ex19_L03()
         EndIf
     Next nI
 
-    MsgInfo(cMsg, "Resultado")
+    FWAlertInfo(cMsg, "Resultado")
 Return Nil

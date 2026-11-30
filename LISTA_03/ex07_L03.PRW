@@ -16,11 +16,11 @@ User Function ex07_L03()
     dFim := CToD(FWInputBox("Data fim (dd/mm/aaaa)", ""))
 
     If Empty(dIni) .Or. Empty(dFim)
-        MsgAlert("Informe as duas datas no formato dd/mm/aaaa.", "Atencao")
+        FWAlertWarning("Informe as duas datas no formato dd/mm/aaaa.", "Atencao")
         Return Nil
     EndIf
     If dIni > dFim
-        MsgAlert("A data inicio nao pode ser maior que a data fim.", "Atencao")
+        FWAlertWarning("A data inicio nao pode ser maior que a data fim.", "Atencao")
         Return Nil
     EndIf
 
@@ -44,9 +44,9 @@ User Function ex07_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cMsg)
-        MsgAlert("Nenhum pedido no periodo informado.", "Atencao")
+        FWAlertWarning("Nenhum pedido no periodo informado.", "Atencao")
     Else
-        MsgInfo(cMsg, "Pedidos de venda")
+        FWAlertInfo(cMsg, "Pedidos de venda")
     EndIf
 Return Nil
 

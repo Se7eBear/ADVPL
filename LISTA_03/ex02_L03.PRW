@@ -31,8 +31,8 @@ EndDo
 (cAlias)->(DbCloseArea())
 
 If Empty(cMsg)
-    MsgAlert("Nenhum pedido")
+    FWAlertWarning("Nenhum pedido")
 else
-    MsgInfo(cMsg, "Pedidos Sem Notas")
+    FWAlertInfo(cMsg, "Pedidos Sem Notas")
 EndIf
 RETURN NIL

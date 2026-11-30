@@ -21,9 +21,9 @@ User Function ex08_L03()
         cMsg += "Descricao: " + AllTrim((cAlias)->C6_DESCRI) + CRLF
         cMsg += "Valor unitario: " + Transform((cAlias)->C6_PRCVEN, "@E 999,999.99") + CRLF
         cMsg += "Valor total: " + Transform((cAlias)->C6_VALOR, "@E 999,999.99")
-        MsgInfo(cMsg, "Produto de maior valor")
+        FWAlertInfo(cMsg, "Produto de maior valor")
     Else
-        MsgAlert("Nao ha itens em pedidos de venda.", "Atencao")
+        FWAlertWarning("Nao ha itens em pedidos de venda.", "Atencao")
     EndIf
 
     (cAlias)->(DbCloseArea())

@@ -30,5 +30,5 @@ User Function ex15_L03()
         cMsg += cAcima
     EndIf
 
-    MsgInfo(cMsg, "Temperaturas")
+    FWAlertInfo(cMsg, "Temperaturas")
 Return Nil

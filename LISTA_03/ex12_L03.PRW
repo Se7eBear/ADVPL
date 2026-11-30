@@ -26,13 +26,13 @@ User Function ex12_L03()
     EndSql
 
     If (cAliasMax)->(Eof())
-        MsgAlert("Nenhum produto cadastrado.", "Atencao")
+        FWAlertWarning("Nenhum produto cadastrado.", "Atencao")
     Else
         cMsg := "Mais caro: " + AllTrim((cAliasMax)->B1_COD) + " - " + AllTrim((cAliasMax)->B1_DESC) + ;
                 " (R$ " + Transform((cAliasMax)->B1_PRV1, "@E 999,999.99") + ")" + CRLF
         cMsg += "Mais barato: " + AllTrim((cAliasMin)->B1_COD) + " - " + AllTrim((cAliasMin)->B1_DESC) + ;
                 " (R$ " + Transform((cAliasMin)->B1_PRV1, "@E 999,999.99") + ")"
-        MsgInfo(cMsg, "Preco de venda")
+        FWAlertInfo(cMsg, "Preco de venda")
     EndIf
 
     (cAliasMax)->(DbCloseArea())

@@ -12,7 +12,7 @@ User Function ex09_L03()
     cCod := AllTrim(FWInputBox("Informe o codigo do produto", ""))
 
     If Empty(cCod)
-        MsgAlert("Informe um codigo.", "Atencao")
+        FWAlertWarning("Informe um codigo.", "Atencao")
         Return Nil
     EndIf
 
@@ -35,9 +35,9 @@ User Function ex09_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cPedidos)
-        MsgAlert("O produto " + cCod + " nao esta em nenhum pedido de venda.", "Atencao")
+        FWAlertWarning("O produto " + cCod + " nao esta em nenhum pedido de venda.", "Atencao")
     Else
-        MsgInfo("Pedidos: " + cPedidos, "Produto " + cCod)
+        FWAlertInfo("Pedidos: " + cPedidos, "Produto " + cCod)
     EndIf
 Return Nil
 

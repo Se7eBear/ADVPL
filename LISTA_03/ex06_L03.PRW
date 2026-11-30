@@ -12,7 +12,7 @@ User Function ex06_L03()
     cCod := AllTrim(FWInputBox("Informe o codigo do produto", ""))
 
     If Empty(cCod)
-        MsgAlert("Informe um codigo.", "Atencao")
+        FWAlertWarning("Informe um codigo.", "Atencao")
         Return Nil
     EndIf
 
@@ -28,9 +28,9 @@ User Function ex06_L03()
         cMsg := "Codigo: " + AllTrim((cAlias)->B1_COD) + CRLF
         cMsg += "Descricao: " + AllTrim((cAlias)->B1_DESC) + CRLF
         cMsg += "Preco de venda: " + Transform((cAlias)->B1_PRV1, "@E 999,999.99")
-        MsgInfo(cMsg, "Produto encontrado")
+        FWAlertInfo(cMsg, "Produto encontrado")
     Else
-        MsgAlert("O produto " + cCod + " nao existe no sistema.", "Atencao")
+        FWAlertWarning("O produto " + cCod + " nao existe no sistema.", "Atencao")
     EndIf
 
     (cAlias)->(DbCloseArea())

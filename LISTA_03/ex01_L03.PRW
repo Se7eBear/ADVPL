@@ -35,9 +35,9 @@ User Function ex01_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cMsg)
-        FWAlertInfo("Nenhum pedido encontrado para o fornecedor Super Cabos.") //ao inves de usar msginfo e alert, usar FWAlertInfo FWAlertWarning
+        FWAlertInfo("Nenhum pedido encontrado para o fornecedor Super Cabos.") //ao inves de usar FWAlertInfo e FWAlertWarning, usar FWAlertInfo FWAlertWarning
     Else
-        MsgInfo(cMsg)
+        FWAlertInfo(cMsg)
     EndIf
     Fwalertinfo(cMsg)
 Return Nil

@@ -25,9 +25,9 @@ User Function ex11_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cMsg)
-        MsgAlert("Nenhum fornecedor encontrado em SP.", "Atencao")
+        FWAlertWarning("Nenhum fornecedor encontrado em SP.", "Atencao")
     Else
-        MsgInfo(cMsg, "Fornecedores de SP")
+        FWAlertInfo(cMsg, "Fornecedores de SP")
     EndIf
 Return cMsg
 

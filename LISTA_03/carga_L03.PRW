@@ -19,7 +19,7 @@ User Function carga_L03()
     EndDo
 
     If Len(aProd) < 3
-        MsgAlert("Preciso de pelo menos 3 produtos na SB1.", "Atencao")
+        FWAlertWarning("Preciso de pelo menos 3 produtos na SB1.", "Atencao")
         Return Nil
     EndIf
 
@@ -41,7 +41,7 @@ User Function carga_L03()
     DbSelectArea("SC7")
     SC7->(DbSetOrder(1))   // filial + num + item + sequen
     If SC7->(DbSeek(xFilial("SC7") + PadR("PC0001", TamSX3("C7_NUM")[1])))
-        MsgAlert("A carga ja foi feita (PC0001 existe).", "Atencao")
+        FWAlertWarning("A carga ja foi feita (PC0001 existe).", "Atencao")
         Return Nil
     EndIf
 
@@ -54,7 +54,7 @@ User Function carga_L03()
     // PC0003: de outro fornecedor, para provar que o filtro exclui
     GravaSC7("PC0003", 1, aProd[2], "001", "01")
 
-    MsgInfo("Carga concluida: PC0001 (3 itens), PC0002 (1 item) e PC0003 (outro fornecedor).", "Carga")
+    FWAlertInfo("Carga concluida: PC0001 (3 itens), PC0002 (1 item) e PC0003 (outro fornecedor).", "Carga")
 Return Nil
 
 Static Function GravaSC7(cNum, nItem, aProd, cFor, cLoja)

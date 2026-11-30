@@ -25,7 +25,7 @@ User Function desafio_L03()
         SB1->(DbSkip())
     EndDo
 
-    MsgInfo("Produtos percorridos: " + cValToChar(nTotal) + CRLF + ;
+    FWAlertInfo("Produtos percorridos: " + cValToChar(nTotal) + CRLF + ;
             "Produtos atualizados: " + cValToChar(nAtualizados), "Fim")
 Return Nil
 

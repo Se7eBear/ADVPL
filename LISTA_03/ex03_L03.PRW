@@ -28,9 +28,9 @@ User Function ex03_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cMsg)
-        MsgAlert("Nenhum item encontrado para o pedido PV0008.", "Atencao")
+        FWAlertWarning("Nenhum item encontrado para o pedido PV0008.", "Atencao")
     Else
-        MsgInfo("Codigo - Descricao - Qtd - Vl. Unit - Vl Total" + CRLF + CRLF + cMsg, "Itens do PV0008")
+        FWAlertInfo("Codigo - Descricao - Qtd - Vl. Unit - Vl Total" + CRLF + CRLF + cMsg, "Itens do PV0008")
     EndIf
 Return Nil
 

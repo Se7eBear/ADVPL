@@ -43,8 +43,8 @@ No ADVPL, o bloco `BeginSql ... EndSql` executa queries diretamente no banco de 
 | Função | O que faz | Exemplo de uso na Lista |
 | :--- | :--- | :--- |
 | **`FWInputBox(cTexto, cPadrao)`** | Abre uma janela simples com uma caixa de texto para o usuário digitar um valor. Sempre retorna uma `String` (`C`). | `FWInputBox("Informe o codigo", "")` |
-| **`MsgInfo(cMsg, cTitulo)`** | Exibe uma caixa de mensagem informativa tradicional com botão "OK". | `MsgInfo(cMsg, "Pedidos")` |
-| **`MsgAlert(cMsg, cTitulo)`** / **`Alert()`** | Exibe uma caixa de alerta/aviso tradicional (com ícone de exclamação amarela). | `MsgAlert("Nenhum pedido", "Atencao")` |
+| **`FWAlertInfo(cMsg, cTitulo)`** | Exibe uma caixa de mensagem informativa tradicional com botão "OK". | `FWAlertInfo(cMsg, "Pedidos")` |
+| **`FWAlertWarning(cMsg, cTitulo)`** / **`FWAlertWarning()`** | Exibe uma caixa de alerta/aviso tradicional (com ícone de exclamação amarela). | `FWAlertWarning("Nenhum pedido", "Atencao")` |
 | **`FWAlertInfo(cMsg, cTitulo)`** | Versão mais moderna (framework FW) da janela informativa. | `FWAlertInfo(cMsg, "Dias da Semana")` |
 | **`FWAlertWarning(cMsg, cTitulo)`** | Versão mais moderna (framework FW) da janela de alerta/atenção. | `FWAlertWarning("Valor nao aceito.")` |
 

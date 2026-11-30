@@ -15,7 +15,7 @@ User Function ex10_L03(cCod)
     cCod := AllTrim(cCod)
 
     If Empty(cCod)
-        MsgAlert("Informe um codigo.", "Atencao")
+        FWAlertWarning("Informe um codigo.", "Atencao")
         Return Nil
     EndIf
 
@@ -29,7 +29,7 @@ User Function ex10_L03(cCod)
 
     If (cAliasP)->(Eof())
         (cAliasP)->(DbCloseArea())
-        MsgAlert("O produto " + cCod + " nao existe.", "Atencao")
+        FWAlertWarning("O produto " + cCod + " nao existe.", "Atencao")
         Return Nil
     EndIf
     cMsg := AllTrim((cAliasP)->B1_DESC)
@@ -44,9 +44,9 @@ User Function ex10_L03(cCod)
     EndSql
 
     If (cAliasM)->QTD == 0
-        MsgAlert("O produto " + cMsg + " nao esta em nenhum pedido de venda.", "Atencao")
+        FWAlertWarning("O produto " + cMsg + " nao esta em nenhum pedido de venda.", "Atencao")
     Else
-        MsgInfo("Produto: " + cMsg + CRLF + ;
+        FWAlertInfo("Produto: " + cMsg + CRLF + ;
                 "Media de quantidade: " + cValToChar(Round((cAliasM)->MEDIA, 2)), "Media")
     EndIf
     (cAliasM)->(DbCloseArea())

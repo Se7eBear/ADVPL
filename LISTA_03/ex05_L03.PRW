@@ -23,9 +23,9 @@ User Function ex05_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cMsg)
-        MsgAlert("Nenhum produto cadastrado.", "Atencao")
+        FWAlertWarning("Nenhum produto cadastrado.", "Atencao")
     Else
-        MsgInfo(cMsg, "Produtos (Z-A)")
+        FWAlertInfo(cMsg, "Produtos (Z-A)")
     EndIf
 Return Nil
 
