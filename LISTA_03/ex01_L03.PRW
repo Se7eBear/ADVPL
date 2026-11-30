@@ -6,6 +6,8 @@ User Function ex01_L03()
     Local cMsg     := ""
     Local nCont    := 0
 
+    Fwalertinfo("teste1")
+
     If Select("SX2") == 0
         RpcSetEnv("99", "01")
     endif
@@ -33,8 +35,9 @@ User Function ex01_L03()
     (cAlias)->(DbCloseArea())
 
     If Empty(cMsg)
-        Alert("Nenhum pedido encontrado para o fornecedor Super Cabos.")
+        FWAlertInfo("Nenhum pedido encontrado para o fornecedor Super Cabos.") //ao inves de usar msginfo e alert, usar FWAlertInfo FWAlertWarning
     Else
         MsgInfo(cMsg)
     EndIf
+    Fwalertinfo(cMsg)
 Return Nil
