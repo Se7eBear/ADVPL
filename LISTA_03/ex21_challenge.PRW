@@ -6,6 +6,10 @@ User Function desafio_L03()
     Local nFalhas      := 0
     Local lAbriuSB1    := .F.
 
+    If Select("SX2") == 0
+        RpcSetEnv("99", "01")
+    EndIf
+
     If Select("SB1") == 0
         DbUseArea(.T., "TOPCONN", RetSqlName("SB1"), "SB1", .T., .F.)
         lAbriuSB1 := .T.
@@ -17,8 +21,6 @@ User Function desafio_L03()
     EndIf
 
     DbSelectArea("SB1")
-    SB1->(DbSetOrder(1))
-    SB1->(DbGoTop())
 
     While !SB1->(Eof())
         nTotal++
