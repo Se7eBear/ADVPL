@@ -4,6 +4,17 @@ User Function desafio_L03()
     Local nAtualizados := 0
     Local nTotal       := 0
     Local nFalhas      := 0
+    Local lAbriuSB1    := .F.
+
+    If Select("SB1") == 0
+        DbUseArea(.T., "TOPCONN", RetSqlName("SB1"), "SB1", .T., .F.)
+        lAbriuSB1 := .T.
+    EndIf
+
+    If Select("SB1") == 0
+        FWAlertWarning("Nao foi possivel abrir a tabela SB1.", "Atencao")
+        Return Nil
+    EndIf
 
     DbSelectArea("SB1")
     SB1->(DbSetOrder(1))
@@ -25,7 +36,11 @@ User Function desafio_L03()
         SB1->(DbSkip())
     EndDo
 
+    If lAbriuSB1
+        SB1->(DbCloseArea())
+    EndIf
+
     FWAlertInfo("Produtos percorridos: " + cValToChar(nTotal) + CRLF + ;
-            "Produtos atualizados: " + cValToChar(nAtualizados) + CRLF + ;
-            "Falhas ao bloquear: " + cValToChar(nFalhas), "Fim")
+        "Produtos atualizados: " + cValToChar(nAtualizados) + CRLF + ;
+        "Falhas ao bloquear: " + cValToChar(nFalhas), "Fim")
 Return Nil
