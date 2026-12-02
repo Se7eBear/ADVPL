@@ -10,7 +10,7 @@ Local nKmrodado := nQuilome * 0.15
 Local nTotal := nDiaria + nKmrodado
 
 Fwalertinfo("Valor da diaria: R$ " + cValToChar(nDiaria) + CRLF + ;
- "Valor dos KMs: R$ " + CRLF + ;
+ "Valor dos KMs: R$ " + cValToChar(nKmrodado) + CRLF + ;
   "Total a pagar: R$ " + cValToChar(nTotal), "Total a pagar")
 
 Return Nil
