@@ -21,8 +21,8 @@ User Function ex03_L03()
         cMsg += AllTrim((cAlias)->C6_PRODUTO) + " - " + ;
                 AllTrim((cAlias)->C6_DESCRI)  + " - " + ;
                 cValToChar((cAlias)->C6_QTDVEN) + " - " + ;
-                Transform((cAlias)->C6_PRCVEN, "@E 999,999.99") + " - " + ;
-                Transform((cAlias)->C6_VALOR,  "@E 999,999.99") + CRLF
+                Transform((cAlias)->C6_PRCVEN, "@E 999,999.99") + " - " + ; //Transforma o formato que o valor vai ser apresentado dentro do protheus
+                Transform((cAlias)->C6_VALOR,  "@E 999,999.99") + CRLF //Transforma o formato que o valor vai ser apresentado dentro do protheus e pula linha
         (cAlias)->(DbSkip())
     EndDo
     (cAlias)->(DbCloseArea())
