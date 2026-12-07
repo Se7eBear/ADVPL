@@ -17,7 +17,7 @@ User Function ex12_L04()
     If Len(cStartDate) != 8 .Or. Len(cEndDate) != 8 .Or. ;
        !IsDigit(SubStr(cStartDate, 1, 8)) .Or. ;
        !IsDigit(SubStr(cEndDate, 1, 8)) .Or. cStartDate > cEndDate
-        FWAlertInfo("Informe datas válidas no formato AAAAMMDD e um período correto.", "Consulta de pedidos")
+        FWAlertInfo("Informe datas validas no formato AAAAMMDD e um periodo correto.", "Consulta de pedidos")
         Return Nil
     EndIf
 
@@ -37,7 +37,7 @@ User Function ex12_L04()
             cVendor := cVendorKey + AllTrim((cAliasPO)->C7_LOJA)
 
             If AScan(aOrders, {|aOrder| aOrder[1] == cOrderKey .And. aOrder[2] == cVendor}) == 0
-                cVendorName := "Fornecedor não localizado"
+                cVendorName := "Fornecedor nao localizado"
 
                 DbSelectArea(cAliasVend)
                 DbSetOrder(1)
@@ -54,7 +54,7 @@ User Function ex12_L04()
     EndDo
 
     If Len(aOrders) == 0
-        cMessage := "Não foram encontrados pedidos de compra no período informado."
+        cMessage := "Nao foram encontrados pedidos de compra no periodo informado."
     Else
         For nPos := 1 To Len(aOrders)
             cMessage += "Pedido: " + aOrders[nPos][1] + ;

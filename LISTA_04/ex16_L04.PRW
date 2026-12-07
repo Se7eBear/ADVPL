@@ -30,7 +30,7 @@ User Function ex16_L04()
     DbCloseArea()
 
     If nClients == 0
-        cMessage := "Não foram encontrados clientes para o estado informado."
+        cMessage := "Nao foram encontrados clientes para o estado informado."
     EndIf
 
     FWAlertInfo(cMessage, "Clientes do estado " + cState)

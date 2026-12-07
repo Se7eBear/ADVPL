@@ -12,12 +12,12 @@ User Function ex09_L04()
     Local nTmb    := 0
 
     If cGender != "H" .And. cGender != "M"
-        FWAlertInfo("Informe H para homem ou M para mulher.", "Cálculo da TMB")
+        FWAlertInfo("Informe H para homem ou M para mulher.", "Calculo da TMB")
         Return Nil
     EndIf
 
     If nWeight <= 0 .Or. nHeight <= 0 .Or. nAge <= 0
-        FWAlertInfo("Peso, altura e idade devem ser maiores que zero.", "Cálculo da TMB")
+        FWAlertInfo("Peso, altura e idade devem ser maiores que zero.", "Calculo da TMB")
         Return Nil
     EndIf
 

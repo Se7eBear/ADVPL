@@ -59,7 +59,7 @@ Return Nil
 // WHERE D_E_L_E_T_ = ' '
 //   AND B1_COD = 'CODIGO_AQUI'
 
-// -- passo 2: média de quantidade nos pedidos de venda
+// -- passo 2: media de quantidade nos pedidos de venda
 // SELECT AVG(C6_QTDVEN) AS MEDIA, COUNT(*) AS QTD
 // FROM SC6990
 // WHERE D_E_L_E_T_ = ' '

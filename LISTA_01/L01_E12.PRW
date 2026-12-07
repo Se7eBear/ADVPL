@@ -9,10 +9,10 @@ User Function ex12_L01()
     Local nGolst2 := Val(cGolst2)
 
     If nGolst1 > nGolst2
-        MsgInfo("O time " + cTime1 + " Ganhou!", "Time vencedor é...")
+        MsgInfo("O time " + cTime1 + " Ganhou!", "Time vencedor e...")
     ElseIf nGolst2 > nGolst1
-        MsgInfo("O time " + cTime2 + " Ganhou!", "Time vencedor é...")
+        MsgInfo("O time " + cTime2 + " Ganhou!", "Time vencedor e...")
     Else
-        MsgInfo("EMPATE!", "Time vencedor é...")
+        MsgInfo("EMPATE!", "Time vencedor e...")
     EndIf
 Return Nil

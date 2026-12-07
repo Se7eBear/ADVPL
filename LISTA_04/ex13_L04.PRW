@@ -2,7 +2,7 @@
 
 User Function ex13_L04()
 
-    Local cProduct := AllTrim(FWInputBox("Informe o código do produto:"))
+    Local cProduct := AllTrim(FWInputBox("Informe o codigo do produto:"))
     Local cAlias   := GetNextAlias()
     Local cOrder   := ""
     Local cMessage := ""
@@ -10,7 +10,7 @@ User Function ex13_L04()
     Local nPos     := 0
 
     If Empty(cProduct)
-        FWAlertInfo("Informe um código de produto.", "Consulta de pedidos")
+        FWAlertInfo("Informe um codigo de produto.", "Consulta de pedidos")
         Return Nil
     EndIf
 
@@ -20,7 +20,7 @@ User Function ex13_L04()
 
     If !DbSeek(xFilial("SB1") + cProduct)
         DbCloseArea()
-        FWAlertInfo("O código informado não existe no cadastro de produtos.", "Produto não encontrado")
+        FWAlertInfo("O codigo informado nao existe no cadastro de produtos.", "Produto nao encontrado")
         Return Nil
     EndIf
     DbCloseArea()
@@ -44,7 +44,7 @@ User Function ex13_L04()
     DbCloseArea()
 
     If Len(aOrders) == 0
-        cMessage := "O produto não está sendo usado em pedidos de venda."
+        cMessage := "O produto nao esta sendo usado em pedidos de venda."
     Else
         For nPos := 1 To Len(aOrders)
             cMessage += "Pedido de venda: " + aOrders[nPos] + Chr(13)

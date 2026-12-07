@@ -1,7 +1,7 @@
 #include "totvs.ch"
 
 User Function ex13_L03()
-    Local aDias := {"Doming", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sabado"}
+    Local aDias := {"Doming", "Segunda", "Terca", "Quarta", "Quinta", "Sexta", "Sabado"}
     Local nNum := 0
 
     nNum := Val(FWInputBox("Digite um numero de 1 a 7", Space(2)))

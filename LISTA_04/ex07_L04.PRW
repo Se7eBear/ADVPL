@@ -19,7 +19,7 @@ User Function ex07_L04()
     EndIf
 
     If cPassword != cConfirmPassword
-        FWAlertInfo("A senha e a confirmação não são iguais.", "Cadastro")
+        FWAlertInfo("A senha e a confirmacao nao sao iguais.", "Cadastro")
         Return Nil
     EndIf
 
@@ -45,7 +45,7 @@ User Function ex07_L04()
     Next nPos
 
     If !lUpper .Or. !lNumber .Or. !lSymbol
-        FWAlertInfo("A senha precisa ter uma letra maiúscula, um número e um símbolo.", "Cadastro")
+        FWAlertInfo("A senha precisa ter uma letra maiuscula, um numero e um simbolo.", "Cadastro")
         Return Nil
     EndIf
 

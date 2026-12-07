@@ -3,7 +3,7 @@
 User Function ex10_L04()
 
     Local nHourValue := Val(FWInputBox("Informe o valor da hora em reais:"))
-    Local nHours     := Val(FWInputBox("Informe a quantidade de horas trabalhadas no mês:"))
+    Local nHours     := Val(FWInputBox("Informe a quantidade de horas trabalhadas no mes:"))
     Local nGross     := 0
     Local nIrRate    := 0
     Local nIr        := 0
@@ -36,13 +36,13 @@ User Function ex10_L04()
     nDiscounts := nIr + nInss
     nNet := nGross - nDiscounts
 
-    cMessage := "Salário bruto: R$ " + AllTrim(Str(nGross, 12, 2)) + ;
+    cMessage := "Salario bruto: R$ " + AllTrim(Str(nGross, 12, 2)) + ;
         Chr(13) + "(-) IR (" + AllTrim(Str(nIrRate * 100, 5, 0)) + ;
         "%): R$ " + AllTrim(Str(nIr, 12, 2)) + ;
         Chr(13) + "(-) INSS (10%): R$ " + AllTrim(Str(nInss, 12, 2)) + ;
         Chr(13) + "FGTS (11%): R$ " + AllTrim(Str(nFgts, 12, 2)) + ;
         Chr(13) + "Total de descontos: R$ " + AllTrim(Str(nDiscounts, 12, 2)) + ;
-        Chr(13) + "Salário líquido: R$ " + AllTrim(Str(nNet, 12, 2))
+        Chr(13) + "Salario liquido: R$ " + AllTrim(Str(nNet, 12, 2))
 
     FWAlertInfo(cMessage, "Folha de pagamento")
 

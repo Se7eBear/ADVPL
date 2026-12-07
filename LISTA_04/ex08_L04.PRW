@@ -11,7 +11,7 @@ User Function ex08_L04()
     Local cDegree := ""
 
     If nWeight <= 0 .Or. nHeight <= 0
-        FWAlertInfo("Peso e altura devem ser maiores que zero.", "Cálculo do IMC")
+        FWAlertInfo("Peso e altura devem ser maiores que zero.", "Calculo do IMC")
         Return Nil
     EndIf
 
@@ -35,7 +35,7 @@ User Function ex08_L04()
     EndIf
 
     FWAlertInfo("IMC: " + AllTrim(Str(nImc, 10, 2)) + ;
-        Chr(13) + "Classificação: " + cClass + ;
+        Chr(13) + "Classificacao: " + cClass + ;
         Chr(13) + "Obesidade (grau): " + cDegree, "Resultado do IMC")
 
 Return Nil
