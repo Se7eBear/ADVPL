@@ -49,4 +49,5 @@ User Function ex07_L04()
     EndIf
 
     FWAlertInfo("Cadastro realizado com sucesso!", "Cadastro")
+
 Return Nil
