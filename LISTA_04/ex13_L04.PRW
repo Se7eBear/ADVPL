@@ -47,7 +47,7 @@ User Function ex13_L04()
         cMessage := "O produto nao esta sendo usado em pedidos de venda."
     Else
         For nPos := 1 To Len(aOrders)
-            cMessage += "Pedido de venda: " + aOrders[nPos] + Chr(13)
+            cMessage += "Pedido de venda: " + aOrders[nPos] + CRLF
         Next nPos
     EndIf
 

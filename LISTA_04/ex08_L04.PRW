@@ -35,7 +35,7 @@ User Function ex08_L04()
     EndIf
 
     FWAlertInfo("IMC: " + AllTrim(Str(nImc, 10, 2)) + ;
-        Chr(13) + "Classificacao: " + cClass + ;
-        Chr(13) + "Obesidade (grau): " + cDegree, "Resultado do IMC")
+        CRLF + "Classificacao: " + cClass + ;
+        CRLF + "Obesidade (grau): " + cDegree, "Resultado do IMC")
 
 Return Nil

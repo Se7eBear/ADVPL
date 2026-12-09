@@ -17,8 +17,8 @@ User Function ex11_L04()
 
     If DbSeek(xFilial("SB1") + cProduct)
         cMessage := "Codigo: " + AllTrim((cAlias)->B1_COD) + ;
-            Chr(13) + "Descricao: " + AllTrim((cAlias)->B1_DESC) + ;
-            Chr(13) + "Preco de venda: R$ " + AllTrim(Str((cAlias)->B1_PRV1, 12, 2))
+            CRLF + "Descricao: " + AllTrim((cAlias)->B1_DESC) + ;
+            CRLF + "Preco de venda: R$ " + AllTrim(Str((cAlias)->B1_PRV1, 12, 2))
         FWAlertInfo(cMessage, "Produto encontrado")
     Else
         FWAlertInfo("O codigo informado nao existe no cadastro de produtos.", "Produto nao encontrado")

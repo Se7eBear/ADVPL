@@ -37,12 +37,12 @@ User Function ex10_L04()
     nNet := nGross - nDiscounts
 
     cMessage := "Salario bruto: R$ " + AllTrim(Str(nGross, 12, 2)) + ;
-        Chr(13) + "(-) IR (" + AllTrim(Str(nIrRate * 100, 5, 0)) + ;
+        CRLF + "(-) IR (" + AllTrim(Str(nIrRate * 100, 5, 0)) + ;
         "%): R$ " + AllTrim(Str(nIr, 12, 2)) + ;
-        Chr(13) + "(-) INSS (10%): R$ " + AllTrim(Str(nInss, 12, 2)) + ;
-        Chr(13) + "FGTS (11%): R$ " + AllTrim(Str(nFgts, 12, 2)) + ;
-        Chr(13) + "Total de descontos: R$ " + AllTrim(Str(nDiscounts, 12, 2)) + ;
-        Chr(13) + "Salario liquido: R$ " + AllTrim(Str(nNet, 12, 2))
+        CRLF + "(-) INSS (10%): R$ " + AllTrim(Str(nInss, 12, 2)) + ;
+        CRLF + "FGTS (11%): R$ " + AllTrim(Str(nFgts, 12, 2)) + ;
+        CRLF + "Total de descontos: R$ " + AllTrim(Str(nDiscounts, 12, 2)) + ;
+        CRLF + "Salario liquido: R$ " + AllTrim(Str(nNet, 12, 2))
 
     FWAlertInfo(cMessage, "Folha de pagamento")
 

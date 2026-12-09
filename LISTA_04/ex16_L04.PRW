@@ -21,7 +21,7 @@ User Function ex16_L04()
            Upper(AllTrim((cAlias)->A1_EST)) == cState
             cMessage += AllTrim((cAlias)->A1_COD) + "/" + ;
                 AllTrim((cAlias)->A1_LOJA) + " - " + ;
-                AllTrim((cAlias)->A1_NOME) + Chr(13)
+                AllTrim((cAlias)->A1_NOME) + CRLF
             nClients++
         EndIf
         DbSkip()

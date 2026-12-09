@@ -58,7 +58,7 @@ User Function ex12_L04()
     Else
         For nPos := 1 To Len(aOrders)
             cMessage += "Pedido: " + aOrders[nPos][1] + ;
-                " - Fornecedor: " + aOrders[nPos][3] + Chr(13)
+                " - Fornecedor: " + aOrders[nPos][3] + CRLF
         Next nPos
     EndIf
 
