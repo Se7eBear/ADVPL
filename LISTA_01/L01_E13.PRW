@@ -19,7 +19,7 @@ User Function ex13_L01()
         nPercen := 5
     EndIf
     nDesconto := nSubtotal * nPercen / 100
-    nTotal := nSubTotal - (nSubtotal * nPercen / 100)
+    nTotal := nSubtotal - nDesconto
     MsgInfo("Produto: " + AllTrim(cName) + CRLF + ;
     "Total: " + cValToChar(nSubtotal) + CRLF + ;
     "Desconto (" + cValToChar(nPercen) + "%): " + cValToChar(nDesconto) + CRLF + ;
