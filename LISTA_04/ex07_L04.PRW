@@ -2,7 +2,6 @@
 
 User Function ex07_L04()
 
-<<<<<<< Updated upstream
     Local cUser            := FWInputBox("Cadastre seu username:")
     Local cPassword        := FWInputBox("Cadastre sua senha:")
     Local cConfirmPassword := FWInputBox("Confirme sua senha:")
@@ -50,22 +49,4 @@ User Function ex07_L04()
     EndIf
 
     FWAlertInfo("Cadastro realizado com sucesso!", "Cadastro")
-
-=======
-    Local cUser := FWInputBox("Cadastre seu login!")
-    Local cPassword := FWInputBox("Cadastre sua senha")
-    Local cCorrectPassword := FWInputBox("Confirme sua senha")
-    Local lUp := .F.
-    Local lNum := .F.
-    Local lEspecial := .F.
-    Local nPos := 0
-
-    If Len(cPassword) >= 6
-        for nPos := 1 to Len(cPassword)
-            If
-                
-            EndIf
-        Next nPos
-    EndIf
->>>>>>> Stashed changes
 Return Nil
