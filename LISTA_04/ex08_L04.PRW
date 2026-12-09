@@ -8,7 +8,7 @@ User Function ex08_L04()
     Local nHeight := Val(cHeight)
     Local nImc    := 0
     Local cClass  := ""
-    Local cDegree := ""
+    Local cGrauObesidade := ""
 
     If nWeight <= 0 .Or. nHeight <= 0
         FWAlertInfo("Peso e altura devem ser maiores que zero.", "Calculo do IMC")
@@ -19,23 +19,23 @@ User Function ex08_L04()
 
     If nImc < 18.5
         cClass := "Magreza"
-        cDegree := "0"
+        cGrauObesidade := "0"
     ElseIf nImc < 25
         cClass := "Normal"
-        cDegree := "0"
+        cGrauObesidade := "0"
     ElseIf nImc < 30
         cClass := "Sobrepeso"
-        cDegree := "I"
+        cGrauObesidade := "I"
     ElseIf nImc < 40
         cClass := "Obesidade"
-        cDegree := "II"
+        cGrauObesidade := "II"
     Else
         cClass := "Obesidade grave"
-        cDegree := "III"
+        cGrauObesidade := "III"
     EndIf
 
     FWAlertInfo("IMC: " + AllTrim(Str(nImc, 10, 2)) + ;
         CRLF + "Classificacao: " + cClass + ;
-        CRLF + "Obesidade (grau): " + cDegree, "Resultado do IMC")
+        CRLF + "Obesidade (grau): " + cGrauObesidade, "Resultado do IMC")
 
 Return Nil
