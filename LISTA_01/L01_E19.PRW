@@ -9,4 +9,6 @@ User Function ex19_L01()
         ConOut("[EX19]" + cValToChar(nNum))
         nNum--
     EndDo
+    
+    MsgInfo(cMsg, "Contagem regressiva")
 Return Nil
