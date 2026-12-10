@@ -4,51 +4,31 @@ User Function ex13_L04()
 
     Local cProduct := AllTrim(FWInputBox("Informe o codigo do produto:"))
     Local cAlias   := GetNextAlias()
-    Local cOrder   := ""
     Local cMessage := ""
-    Local aOrders  := {}
-    Local nPos     := 0
 
     If Empty(cProduct)
         FWAlertInfo("Informe um codigo de produto.", "Consulta de pedidos")
         Return Nil
     EndIf
 
-    DbUseArea(.T., "TOPCONN", RetSqlName("SB1"), cAlias, .F., .T.)
-    DbSelectArea(cAlias)
-    DbSetOrder(1)
-
-    If !DbSeek(xFilial("SB1") + cProduct)
-        DbCloseArea()
-        FWAlertInfo("O codigo informado nao existe no cadastro de produtos.", "Produto nao encontrado")
-        Return Nil
-    EndIf
-    DbCloseArea()
-
-    cAlias := GetNextAlias()
-    DbUseArea(.T., "TOPCONN", RetSqlName("SC6"), cAlias, .F., .T.)
-    DbSelectArea(cAlias)
-    DbGoTop()
+    BeginSQL Alias cAlias
+        SELECT DISTINCT C6_NUM
+        FROM %table:SC6% SC6
+        WHERE C6_FILIAL = %xFilial:SC6%
+          AND C6_PRODUTO = %exp:cProduct%
+          AND SC6.%notDel%
+        ORDER BY C6_NUM
+    EndSQL
 
     While !(cAlias)->(Eof())
-        If (cAlias)->C6_FILIAL == xFilial("SC6") .And. ;
-           AllTrim((cAlias)->C6_PRODUTO) == cProduct
-            cOrder := AllTrim((cAlias)->C6_NUM)
-            If AScan(aOrders, {|cItem| cItem == cOrder}) == 0
-                AAdd(aOrders, cOrder)
-            EndIf
-        EndIf
-        DbSkip()
+        cMessage += "Pedido de venda: " + AllTrim((cAlias)->C6_NUM) + CRLF
+        (cAlias)->(DbSkip())
     EndDo
 
-    DbCloseArea()
+    (cAlias)->(DbCloseArea())
 
-    If Len(aOrders) == 0
+    If Empty(cMessage)
         cMessage := "O produto nao esta sendo usado em pedidos de venda."
-    Else
-        For nPos := 1 To Len(aOrders)
-            cMessage += "Pedido de venda: " + aOrders[nPos] + CRLF
-        Next nPos
     EndIf
 
     FWAlertInfo(cMessage, "Pedidos de venda do produto")
