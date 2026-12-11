@@ -1,9 +1,13 @@
 #include "totvs.ch"
 
-User Function ex18_L04()
-    AxCadastro("ZA3", "Cadastro de Cursos", "U_VldDelCurso()")
+User Function ex19_L04()
+
+    Private cCadastro := "Cadastro de curso"
+
+    AxCadastro("ZA3", cCadastro, "U_ex19del()")
+
 Return Nil
 
-User Function VldDelCurso()
-    FWAlertWarning("Nao e possivel excluir um curso cadastrado.", "Exclusao bloqueada")
+User Function Ex19Del()
+    FWAlertWarning("Nao e possivel excluir um curso cadastrado.", "Exclusao negada.")
 Return .F.
