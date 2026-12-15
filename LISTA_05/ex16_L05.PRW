@@ -7,7 +7,6 @@ User Function ex16_L05()
     Local nJ      := 0
     Local cMsg    := ""
 
-    // Leitura
     For nI := 1 To Len(aAlunos)
         cNome := AllTrim(FWInputBox("Nome do aluno " + cValToChar(nI), Space(30)))
         aAlunos[nI] := {cNome, 0, 0, 0, 0}
@@ -22,12 +21,11 @@ User Function ex16_L05()
         aAlunos[nI][5] := nSoma / 3
     Next nI
 
-    // Exibicao
     For nI := 1 To Len(aAlunos)
         cMsg += "Nome: " + aAlunos[nI][1] + CRLF
         cMsg += "Notas: " + cValToChar(aAlunos[nI][2]) + " / " + ;
-                            cValToChar(aAlunos[nI][3]) + " / " + ;
-                            cValToChar(aAlunos[nI][4]) + CRLF
+        cValToChar(aAlunos[nI][3]) + " / " + ;
+        cValToChar(aAlunos[nI][4]) + CRLF
         cMsg += "Media: " + Transform(aAlunos[nI][5], "@E 999.99") + CRLF + CRLF
     Next nI
 
