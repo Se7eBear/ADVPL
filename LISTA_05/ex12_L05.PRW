@@ -1,0 +1,24 @@
+#include "totvs.ch"
+
+User Function ex12_L05()
+    Local aNumsA := LerArray(5, "A")
+    Local aNumsB := Array(Len(aNumsA))
+    Local nI     := 0
+    Local cMsg   := ""
+
+    For nI := 1 To Len(aNumsA)
+        aNumsB[nI] := aNumsA[nI] * -1
+        cMsg += cValToChar(aNumsB[nI]) + CRLF
+    Next nI
+
+    FWAlertInfo(cMsg, "Array B (sinal trocado de A)")
+Return Nil
+
+Static Function LerArray(nTam, cNome)
+    Local aArray := Array(nTam)
+    Local nI     := 0
+
+    For nI := 1 To nTam
+        aArray[nI] := Val(FWInputBox("Digite o elemento " + cValToChar(nI) + " do array " + cNome, Space(10)))
+    Next nI
+Return aArray
