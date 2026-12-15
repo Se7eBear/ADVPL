@@ -1,3 +1,5 @@
+#include "totvs.ch"
+
 User Function ex16_L05()
     Local aAlunos := Array(4)
     Local cNome   := ""
