@@ -9,11 +9,15 @@ User Function ex03_L03()
     EndIf
 
     BeginSql Alias cAlias
-        SELECT C6_PRODUTO, C6_DESCRI, C6_QTDVEN, C6_PRCVEN, C6_VALOR
-          FROM %table:SC6% SC6
-         WHERE C6_FILIAL = %xFilial:SC6%
+       SELECT C6_PRODUTO, C6_DESCRI, C6_QTDVEN, C6_PRCVEN, C6_VALOR
+          FROM %table:SC5% SC5
+         INNER JOIN %table:SC6% SC6
+            ON C6_FILIAL = %xFilial:SC6%
+           AND C6_NUM    = C5_NUM
            AND SC6.%NotDel%
-           AND C6_NUM    = 'PV0008'
+         WHERE C5_FILIAL = %xFilial:SC5%
+           AND SC5.%NotDel%
+           AND C5_NUM    = 'PV0008'
          ORDER BY C6_ITEM
     EndSql
 

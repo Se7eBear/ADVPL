@@ -6,8 +6,6 @@ User Function ex01_L03()
     Local cMsg     := ""
     Local nCont    := 0
 
-    Fwalertinfo("teste1")
-
     If Select("SX2") == 0
         RpcSetEnv("99", "01")
     endif
@@ -22,11 +20,11 @@ User Function ex01_L03()
             AND SA2.%NotDel%
             WHERE C7_FILIAL = %xFilial:SC7%
             AND SC7.%NotDel%
-            AND (UPPER(A2_NOME) LIKE '%%SUPER CABOS%%'
-            OR UPPER(A2_NREDUZ) LIKE '%%SUPER CABOS%%')
+            AND (UPPER(A2_NOME) = 'SUPER CABOS'
+            OR UPPER(A2_NREDUZ) = 'SUPER CABOS')
         ORDER BY C7_NUM
     EndSql
-    
+
     While !(cAlias)->(Eof())
         nCont++
         cMsg += "Pedido " + cValToChar(nCont) + ": " + AllTrim((cAlias)->C7_NUM) + CRLF
@@ -39,5 +37,4 @@ User Function ex01_L03()
     Else
         FWAlertInfo(cMsg)
     EndIf
-    Fwalertinfo(cMsg)
 Return Nil

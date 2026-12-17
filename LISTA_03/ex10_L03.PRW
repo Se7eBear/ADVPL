@@ -36,11 +36,15 @@ User Function ex10_L03(cCod)
     (cAliasP)->(DbCloseArea())
 
     BeginSql Alias cAliasM
-        SELECT AVG(C6_QTDVEN) AS MEDIA, COUNT(*) AS QTD
-          FROM %table:SC6% SC6
-         WHERE C6_FILIAL  = %xFilial:SC6%
-           AND SC6.%NotDel%
-           AND C6_PRODUTO = %exp:cCod%
+        SELECT AVG(TOTAL_PED) AS MEDIA, COUNT(*) AS QTD
+          FROM (
+                SELECT C6_NUM, SUM(C6_QTDVEN) AS TOTAL_PED
+                  FROM %table:SC6% SC6
+                 WHERE C6_FILIAL  = %xFilial:SC6%
+                   AND SC6.%NotDel%
+                   AND C6_PRODUTO = %exp:cCod%
+                 GROUP BY C6_NUM
+               ) T
     EndSql
 
     If (cAliasM)->QTD == 0
@@ -51,16 +55,3 @@ User Function ex10_L03(cCod)
     EndIf
     (cAliasM)->(DbCloseArea())
 Return Nil
-
-
-// -- passo 1: o produto existe?
-// SELECT B1_COD, B1_DESC
-//  FROM SB1990
-// WHERE D_E_L_E_T_ = ' '
-//   AND B1_COD = 'CODIGO_AQUI'
-
-// -- passo 2: media de quantidade nos pedidos de venda
-// SELECT AVG(C6_QTDVEN) AS MEDIA, COUNT(*) AS QTD
-// FROM SC6990
-// WHERE D_E_L_E_T_ = ' '
-// AND C6_PRODUTO = 'CODIGO_AQUI'

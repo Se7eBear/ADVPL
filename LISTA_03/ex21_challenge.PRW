@@ -1,6 +1,8 @@
 #include "totvs.ch"
 
 User Function desafio_L03()
+    Local aAreaSB1     := {}
+    Local cFilSB1      := ""
     Local nAtualizados := 0
     Local nTotal       := 0
     Local nFalhas      := 0
@@ -21,17 +23,24 @@ User Function desafio_L03()
     EndIf
 
     DbSelectArea("SB1")
+    aAreaSB1 := SB1->(GetArea())
+    cFilSB1  := xFilial("SB1")
+    SB1->(DbGoTop())
 
     While !SB1->(Eof())
-        nTotal++
+        If SB1->B1_FILIAL == cFilSB1 .And. !SB1->(Deleted())
+            nTotal++
 
-        If Empty(SB1->B1_ZZGRP)
-            If RecLock("SB1", .F.)
-                SB1->B1_ZZGRP := U_ex20_L03(SB1->B1_TIPO)
-                SB1->(MsUnlock())
-                nAtualizados++
-            Else
-                nFalhas++
+            If Empty(SB1->B1_ZZGRP)
+                If RecLock("SB1", .F.)
+                    If Empty(SB1->B1_ZZGRP)
+                        SB1->B1_ZZGRP := U_ex20_L03(SB1->B1_TIPO)
+                        nAtualizados++
+                    EndIf
+                    SB1->(MsUnlock())
+                Else
+                    nFalhas++
+                EndIf
             EndIf
         EndIf
 
@@ -40,6 +49,8 @@ User Function desafio_L03()
 
     If lAbriuSB1
         SB1->(DbCloseArea())
+    Else
+        RestArea(aAreaSB1)
     EndIf
 
     FWAlertInfo("Produtos percorridos: " + cValToChar(nTotal) + CRLF + ;

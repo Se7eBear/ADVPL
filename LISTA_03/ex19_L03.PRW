@@ -10,7 +10,7 @@ User Function ex19_L03()
     Local nPos   := 0
     Local cMsg   := ""
 
-    cFrase := AllTrim(FWInputBox("Digite uma frase", ""))
+    cFrase := FWInputBox("Digite uma frase", "")
 
     If Empty(cFrase)
         FWAlertWarning("Digite uma frase.", "Atencao")

@@ -5,9 +5,9 @@ User Function ex20_L03(cTipo)
     Local cTipoNorm := Upper(AllTrim(cTipo))
 
     If cTipoNorm == "MP"
-        cGrupo := "Materia Prima Producao"
+        cGrupo := "Matéria Prima Produção"
     ElseIf cTipoNorm == "PA"
-        cGrupo := "Produto para Comercializacao"
+        cGrupo := "Produto para Comercialização"
     Else
         cGrupo := "Outros Produtos"
     EndIf
