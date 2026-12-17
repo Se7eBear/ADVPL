@@ -10,7 +10,7 @@ User Function ex16_L05()
     Local cMsg    := ""
 
     For nI := 1 To Len(aAlunos)
-        cNome := AllTrim(FWInputBox("Nome do aluno " + cValToChar(nI)))
+        cNome := FWInputBox("Nome do aluno " + cValToChar(nI))
         aAlunos[nI] := {cNome, 0, 0, 0, 0}
         nSoma := 0
 

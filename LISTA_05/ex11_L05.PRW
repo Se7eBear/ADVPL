@@ -8,8 +8,8 @@ User Function ex11_L05()
     Local cMsg   := ""
 
     For nI := 1 To Len(aNumsA)
-        nSoma += aNumsA[nI]          // acumula os valores de A
-        aNumsB[nI] := nSoma          // B recebe o total ate esta posicao
+        nSoma += aNumsA[nI]
+        aNumsB[nI] := nSoma
         cMsg += cValToChar(aNumsB[nI]) + CRLF
     Next nI
 
