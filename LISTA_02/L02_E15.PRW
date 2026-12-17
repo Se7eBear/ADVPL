@@ -8,8 +8,8 @@ User Function ex15_L02()
     Local nProximo := 0
     Local cMsg := ""
 
-    If nQtd <= 0
-        MsgAlert("Informe uma quantidade maior que zero.", "Atencao")
+    If nQtd <= 0 .Or. nQtd > 50 .Or. nQtd != Int(nQtd)
+        MsgAlert("Informe uma quantidade entre 1 e 50", "Atencao")
         Return Nil
     EndIf
     For nNum := 1 To nQtd

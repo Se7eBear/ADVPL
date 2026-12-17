@@ -6,7 +6,8 @@ User Function ex13_L02()
     Local nNum      := 0
     Local cMsg      := ""
 
-    If nMultiplo <= 0 .Or. nLimite < 1
+    If nMultiplo <= 0 .Or. nLimite < 1 .Or. nMultiplo != Int(nMultiplo) .Or. nLimite != Int(nLimite)
+        MsgAlert("Informe valores inteiros positivos.", "Atencao")
         MsgAlert("Informe valores positivos.", "Atencao")
         Return Nil
     EndIf

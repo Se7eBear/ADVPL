@@ -8,7 +8,7 @@ User Function ex14_L02()
     Local nAtual := 0
     Local nSoma := 0
 
-    If nQtd <= 0 .Or. (cTipo != "PAR" .And. cTipo != "IMPAR")
+    If nQtd <= 0 .Or. (!(cTipo == "PAR" .And. cTipo == "IMPAR"))
         MsgAlert("Informe uma quantidade positiva e escolha PAR ou IMPAR.", "Atencao")
         Return Nil
     EndIf

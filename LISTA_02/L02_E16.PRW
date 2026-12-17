@@ -14,7 +14,7 @@ User Function ex16_L02()
         MsgAlert("O username deve possuir mais de 5 caracteres.", "Cadastro")
         Return Nil
     EndIf
-    If cSenhaUsuario != cConfirma
+    If !(cSenhaUsuario == cConfirma)
         MsgAlert("A senha e a confirmacao devem ser iguais.", "Cadastro")
         Return Nil
     EndIf

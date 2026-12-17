@@ -10,12 +10,12 @@ User Function ex16_L05()
     Local cMsg    := ""
 
     For nI := 1 To Len(aAlunos)
-        cNome := AllTrim(FWInputBox("Nome do aluno " + cValToChar(nI), Space(30)))
+        cNome := AllTrim(FWInputBox("Nome do aluno " + cValToChar(nI)))
         aAlunos[nI] := {cNome, 0, 0, 0, 0}
         nSoma := 0
 
         For nJ := 1 To 3
-            nNota := Val(FWInputBox("Nota " + cValToChar(nJ) + " de " + cNome, Space(10)))
+            nNota := Val(FWInputBox("Nota " + cValToChar(nJ) + " de " + cNome))
             aAlunos[nI][nJ + 1] := nNota
             nSoma += nNota
         Next nJ
