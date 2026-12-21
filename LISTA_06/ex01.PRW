@@ -11,3 +11,5 @@ User Function A010TOK()
         EndIf
     EndIf
 Return .T.
+
+//ponto de entrada
