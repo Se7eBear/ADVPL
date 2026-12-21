@@ -1,12 +1,13 @@
-#include "totvs.ch"
+#Include "TOTVS.ch"
 
 User Function A010TOK()
     Local cPrefixo := "Cad. Manual - "
+    Local cDescricao := AllTrim(M->B1_DESC)
 
-    FWAlertInfo("PE A010TOK foi chamado", "Teste")
-        If Left(Alltrim(M->B1_DESC), Len(cPrefixo)) != cPrefixo
-            M->B1_DESC := cPrefixo + Alltrim(M->B1_DESC)
-        EndIf
+    If Left(cDescricao, Len(cPrefixo)) != cPrefixo
+        M->B1_DESC := cPrefixo + cDescricao
+    EndIf
+
+    FWAlertInfo("Descrição no PE: " + AllTrim(M->B1_DESC), "Teste")
+
 Return .T.
-
-//ponto de entrada
