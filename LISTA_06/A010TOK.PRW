@@ -6,7 +6,7 @@ User Function A010TOK()
     FWAlertInfo("PE A010TOK foi chamado", "Teste")
 
     If INCLUI .OR. ALTERA
-        If Left(M->B1_DESC, Len(cPrefixo)) != cPrefixo
+        If Left(Alltrim(M->B1_DESC), Len(cPrefixo)) != cPrefixo
             M->B1_DESC := cPrefixo + Alltrim(M->B1_DESC)
         EndIf
     EndIf
