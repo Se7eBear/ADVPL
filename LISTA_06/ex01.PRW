@@ -1,13 +1,21 @@
 #Include "TOTVS.ch"
 
-User Function A010TOK()
+User Function MT010INC()
+    FWAlertInfo("MT010INC chamado", "Teste")
+    AddPrefixo()
+Return Nil
+
+User Function MT010ALT()
+    FWAlertInfo("MT010ALT chamado", "Teste")
+    AddPrefixo()
+Return Nil
+
+Static Function AddPrefixo()
     Local cPrefixo := "Cad. Manual - "
-    Local cDescricao := AllTrim(M->B1_DESC)
 
-    If Left(cDescricao, Len(cPrefixo)) != cPrefixo
-        M->B1_DESC := cPrefixo + cDescricao
+    If Left(SB1->B1_DESC, Len(cPrefixo)) != cPrefixo
+        RecLock("SB1", .F.)
+        SB1->B1_DESC := cPrefixo + AllTrim(SB1->B1_DESC)
+        SB1->(MsUnlock())
     EndIf
-
-    FWAlertInfo("Descrição no PE: " + AllTrim(M->B1_DESC), "Teste")
-
-Return .T.
+Return Nil
